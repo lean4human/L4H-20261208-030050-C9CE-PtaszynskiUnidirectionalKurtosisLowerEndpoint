@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-030050-C9CE-PtaszynskiUnidirectionalKurtosisLowerEndpoint",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Consider an $N$-state unidirectional Markov cycle with $N\\ge 2$. Let $k_i>0$ be the rate of the transition from state $i$ to its successor modulo $N$. Write $R_j=\\sum_{i=0}^{N-1}(k_i^{-1})^j$. The winding-current kurtosis in Eq. (4) is the ratio of the fourth and second scaled current cumulants. By the Appendix formulas it is\n$$\n\\mathcal K(k)=\\frac{15R_2^2}{R_1^4}-\\frac{20R_3}{R_1^3}\n+\\frac{6R_4}{R_1^2R_2}.\n$$\n\nProve that $C=-(1+\\sqrt5)/10$, the lower endpoint in Eq. (22), satisfies $\\mathcal K(k)>C$ for every such finite cycle and every strictly positive rate vector. Show that $C$ is the infimum when $N$ and the rates vary together. The finite-cycle inequality rules out attainment. In Eq. (77) and Appendix Eq. (A.16), the proposed limit is approached by the family $(A/N,1,\\ldots,1)$ with $A=(3-\\sqrt5)/2$ as $N\\to\\infty$.",
+          "title": "Sharp lower endpoint for winding-current kurtosis in Ptaszyński’s unidirectional cycle",
+          "value": "The sharp threshold constrains the fourth current cumulant relative to the second for any positive unidirectional cycle. A value at or below this threshold rules out that model for the measured winding current."
+        },
+        "zh": {
+          "statement": "考虑有 $N\\ge 2$ 个状态的单向 Markov 循环。设 $k_i>0$ 是状态 $i$ 到其后继状态（按模 $N$ 计）的转移速率，记 $R_j=\\sum_{i=0}^{N-1}(k_i^{-1})^j$。式 (4) 定义的绕行电流峰度是第四阶与第二阶标度电流累积量之比。由附录公式可写为\n$$\n\\mathcal K(k)=\\frac{15R_2^2}{R_1^4}-\\frac{20R_3}{R_1^3}\n+\\frac{6R_4}{R_1^2R_2}.\n$$\n\n证明式 (22) 的下端点 $C=-(1+\\sqrt5)/10$ 对每个这样的有限循环及任意严格正的速率向量均满足 $\\mathcal K(k)>C$。证明当 $N$ 与速率共同变化时，$C$ 是所有这些值的下确界。有限循环上的严格不等式说明 $C$ 不被取到。式 (77) 和附录式 (A.16) 给出一族趋近该下端点的速率 $(A/N,1,\\ldots,1)$，其中 $A=(3-\\sqrt5)/2$，并令 $N\\to\\infty$。",
+          "title": "Ptaszyński 单向循环绕行电流峰度的尖锐下端点",
+          "value": "这一尖锐阈值约束任意正速率单向循环的第四阶与第二阶电流累积量之比。若测得的绕行电流峰度不高于该阈值，就可排除这类模型。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Krzysztof Ptaszyński"
+        ],
+        "locator": "arXiv:2204.08421v4, §III A item 4, Eq. (22), p. 3. §III E, Eq. (75), p. 7. §III E 1, Eq. (77) and Fig. 5, p. 8. Appendix, numerical extremal-shape conjecture, pp. 15–16, Eqs. (A.2), (A.4), (A.7)–(A.10), and (A.16).",
+        "path": "README.md",
+        "prior_credit": "Krzysztof Ptaszyński numerically inferred the form of the extremal rates and analytically derived the limiting value for the one-exceptional-rate family in Eq. (77) and Appendix Eq. (A.16). The TrureTuring proof credited to loning (PR #25597, freeze commit 377705e78e06c6ca4738ce62a3f4bd5378fc8ee7) proves the strict inequality over arbitrary positive forward rates in every finite cycle and greatest-lower-bound sharpness over all sizes using Ptaszyński’s family.",
+        "revision": "a2f4870875cc22bb3b3ac699dc3c9039a75dc4ee",
+        "sha256": "f1f96baf324068b8b8b21579194c1bf3a7a8da0c61d1833b2202704baf8b6b4f"
+      },
+      "state": "preparing",
+      "target_digest": "ccebfebd042a3c07d9da1a639ce42ea2bf82ea01b6b75ceb0d73b4b07f926944"
+    }
+  }
 }
