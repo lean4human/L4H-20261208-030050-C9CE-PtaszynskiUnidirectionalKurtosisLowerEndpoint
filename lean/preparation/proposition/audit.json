@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At N = 2 there are two forward stages of the renewal cycle. Counting one marked forward crossing gives one count per complete cycle.",
+      "clause": "cycle-domain",
+      "conclusion": "The same domain occurs in the universal inequality and in the set of candidate values for IsGLB.",
+      "definitions": "Fin N indexes the N allowed successor transitions in Eq. (75), including the wrap-around edge.",
+      "dependencies": "Eq. (75) supplies the orientation and Appendix Eq. (A.6) gives the associated product of waiting-time transforms.",
+      "hypotheses": "Each allowed rate is strictly positive and all other transitions are absent in the source model.",
+      "nonvacuity": "N = 2 with both rates equal to one is admissible.",
+      "quantifiers": "Every finite natural N at least two and every vector of N real forward rates.",
+      "scope_and_credit": "This is Ptaszyński's unidirectional model in arXiv:2204.08421v4, §III E 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated rates are allowed. Zero rates are excluded by the domain.",
+      "clause": "current-kurtosis",
+      "conclusion": "Substitute κ₁ = R₁, κ₂ = R₂, κ₃ = 2R₃ and κ₄ = 6R₄ into the fourth scaled cumulant and divide by the second to obtain the Lean expression.",
+      "definitions": "Rⱼ is the jth power sum of inverse forward rates. Lean computes K = 15 R₂²/R₁⁴ − 20 R₃/R₁³ + 6 R₄/(R₁²R₂).",
+      "dependencies": "Eq. (4) fixes the normalization. The Appendix gives the renewal identities (A.2), (A.4) and (A.7)–(A.10).",
+      "hypotheses": "Each inverse rate is positive, so R₁ and R₂ and all displayed denominators are positive.",
+      "nonvacuity": "At equal positive rates the expression has the value 1/N².",
+      "quantifiers": "The formula is used for every positive vector on Fin N with N at least two.",
+      "scope_and_credit": "The Lean target uses Ptaszyński's algebraic renewal formula for the winding current.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Strictness applies to N = 2, repeated rates and arbitrarily small positive rates.",
+      "clause": "strict-bound",
+      "conclusion": "The first conjunct encodes K > C and entails that the endpoint is unattained at positive finite rates.",
+      "definitions": "kurtosisLowerEndpoint is −(1 + sqrt(5))/10, as in Eqs. (22) and (77).",
+      "dependencies": "The finite-vector inequality follows from moment inequalities in the pinned TrureTuring result.",
+      "hypotheses": "The universal clause assumes dimension at least two and pointwise positivity.",
+      "nonvacuity": "For N = 2 and k = (1,1), K = 1/4 > C.",
+      "quantifiers": "The inequality holds for all rates in every finite N covered by the first clause.",
+      "scope_and_credit": "Ptaszyński proposed the endpoint through numerical extremal-shape evidence and one-family analysis. TrureTuring PR #25597 proves the universal strict inequality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive family with N = m + 2 and k₀ = A/N, kᵢ = 1 for i ≠ 0, where A = (3 − sqrt(5))/2, approaches C as m tends to infinity.",
+      "clause": "sharp-endpoint",
+      "conclusion": "IsGLB states both that C bounds the entire set from below and that each lower bound is at most C.",
+      "definitions": "A value belongs to the set exactly when it equals windingCurrentKurtosis for an admissible finite cycle.",
+      "dependencies": "Ptaszyński computes the one-family limit in (A.16) and (77). The pinned Lean proof checks positivity, convergence and the implication to IsGLB.",
+      "hypotheses": "The rate and size restrictions are repeated in the set comprehension.",
+      "nonvacuity": "Every member of the approximating family is admissible, and its limit proves sharpness.",
+      "quantifiers": "The set ranges over every finite N ≥ 2 and every pointwise positive rate vector. IsGLB compares C with every lower bound.",
+      "scope_and_credit": "The question concerns the common lower endpoint across sizes. Fixed-size optimization, extremal shape, monotonicity and bidirectional cycles are separate claims.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6bfd388f4401b08c2c6b701a1b10c291a4f942107f40810e0e018c65ad77fe2d",
+  "repository": "lean4human/L4H-20261208-030050-C9CE-PtaszynskiUnidirectionalKurtosisLowerEndpoint",
+  "reviewer_operation": "site-review-ikNFdrcBOtTwfj6K85ITY86QXbHuqTtdFTK7qzbJQLw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The English manuscript and Chinese frozen statement agree on the positive forward-rate domain, the fourth-to-second scaled current cumulant ratio from the renewal formulas, the strict inequality and the infimum over all sizes. Eq. (77) and Appendix Eq. (A.16) already prove the limit for the specified one-slow-rate family. The numerically conjectured extremal shape leaves the bound for arbitrary positive vectors to prove. The limit family supplies sharpness and the strict bound supplies nonattainment. These clauses account for the complete lower-endpoint subproblem.",
+  "source_digest": "f1f96baf324068b8b8b21579194c1bf3a7a8da0c61d1833b2202704baf8b6b4f",
+  "target_id": "proposition"
+}
