@@ -24,6 +24,30 @@
           "value": "这一尖锐阈值约束任意正速率单向循环的第四阶与第二阶电流累积量之比。若测得的绕行电流峰度不高于该阈值，就可排除这类模型。"
         }
       },
+      "review": {
+        "boundary_cases": "The N = 2 cycle uses two forward stages. Equal rates are admissible. Strictness implies nonattainment at every finite N. The one-slow-rate family gives the asymptotic boundary.",
+        "correspondence": {
+          "conclusion": "Every such K is strictly greater than C = −(1 + sqrt(5))/10, and C is the greatest lower bound over all such K.",
+          "correspondence": "The first conjunct states the strict inequality for the exact domain. The second uses IsGLB of the image over that same domain. The last manuscript sentence gives the source's witness for approachability.",
+          "definitions": "The normalized fourth cumulant in Eq. (4) is expanded using Appendix Eqs. (A.2), (A.4), (A.7)–(A.10). Each inverse-rate power sum is a finite sum over Fin N.",
+          "hypotheses": "Natural N ≥ 2 and arbitrary strictly positive real rates for the successor transitions.",
+          "reviewer": "site-review-ikNFdrcBOtTwfj6K85ITY86QXbHuqTtdFTK7qzbJQLw",
+          "scope": "The source asks about several bounds and the extremal topology. This target covers its unidirectional kurtosis lower endpoint subproblem.",
+          "source_statement": "The frozen manuscript takes the lower endpoint in Eq. (22) with the forward-only transitions of (75) and the sharpness witness in (77) and (A.16)."
+        },
+        "dependencies": "The model uses the source's renewal formulas. The target imports Mathlib. Pinned TrureTuring result is definitionally equal to the target and checked with Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+        "domains": "N : ℕ, k : Fin N → ℝ, pointwise positive, with the winding-current ratio taking real values.",
+        "evidence": {
+          "audit_sha256": "4d17779259b56d5f5c4c73a9e7719fa468b47b4c20d96baf5210beb1d45f28d1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6bfd388f4401b08c2c6b701a1b10c291a4f942107f40810e0e018c65ad77fe2d"
+        },
+        "nonvacuity": "All-ones vectors are admissible at every N ≥ 2. In the sharpness family the exceptional rate is positive at every N ≥ 2 since sqrt(5) < 3.",
+        "preparer": "site-publication-a2f4870875cc22bb3b3ac699dc3c9039a75dc4ee",
+        "reviewer": "site-review-ikNFdrcBOtTwfj6K85ITY86QXbHuqTtdFTK7qzbJQLw",
+        "source_sha256": "f1f96baf324068b8b8b21579194c1bf3a7a8da0c61d1833b2202704baf8b6b4f",
+        "target_digest": "ccebfebd042a3c07d9da1a639ce42ea2bf82ea01b6b75ceb0d73b4b07f926944"
+      },
       "source": {
         "authors": [
           "Krzysztof Ptaszyński"
@@ -34,7 +58,7 @@
         "revision": "a2f4870875cc22bb3b3ac699dc3c9039a75dc4ee",
         "sha256": "f1f96baf324068b8b8b21579194c1bf3a7a8da0c61d1833b2202704baf8b6b4f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ccebfebd042a3c07d9da1a639ce42ea2bf82ea01b6b75ceb0d73b4b07f926944"
     }
   }

@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Consider an $N$-state unidirectional Markov cycle with $N\\ge 2$. Let $k_i>0$ be the rate of the transition from state $i$ to its successor modulo $N$.",
+      "id": "cycle-domain",
+      "lean_fragment": "∀ (N : ℕ), 2 ≤ N → ∀ k : Fin N → ℝ, (∀ i, 0 < k i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The winding-current kurtosis in Eq. (4) is the ratio of the fourth and second scaled current cumulants.",
+      "id": "current-kurtosis",
+      "lean_fragment": "15 * (R 2) ^ 2 / (R 1) ^ 4 - 20 * R 3 / (R 1) ^ 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $C=-(1+\\sqrt5)/10$, the lower endpoint in Eq. (22), satisfies $\\mathcal K(k)>C$ for every such finite cycle and every strictly positive rate vector.",
+      "id": "strict-bound",
+      "lean_fragment": "kurtosisLowerEndpoint < windingCurrentKurtosis k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that $C$ is the infimum when $N$ and the rates vary together.",
+      "id": "sharp-endpoint",
+      "lean_fragment": "IsGLB {s : ℝ | ∃ N : ℕ, 2 ≤ N ∧ ∃ k : Fin N → ℝ,",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a2f4870875cc22bb3b3ac699dc3c9039a75dc4ee",
+  "reading": {
+    "en": {
+      "contribution": "The proposition asks for the strict lower bound for each admissible finite cycle and the greatest lower bound over all sizes and rates.",
+      "credit": "Krzysztof Ptaszyński (2022), arXiv:2204.08421v4, Eqs. (22), (77) and (A.16), gives the endpoint and its one-family limit. TrureTuring PR #25597 proves the strict universal bound and sharpness.",
+      "motivation": "A winding-current kurtosis at or below this endpoint rules out a finite unidirectional cycle with strictly positive forward rates.",
+      "statement": "Consider an $N$-state unidirectional Markov cycle with $N\\ge 2$. Let $k_i>0$ be the rate of the transition from state $i$ to its successor modulo $N$. Write $R_j=\\sum_{i=0}^{N-1}(k_i^{-1})^j$. The winding-current kurtosis in Eq. (4) is the ratio of the fourth and second scaled current cumulants. By the Appendix formulas it is\n$$\n\\mathcal K(k)=\\frac{15R_2^2}{R_1^4}-\\frac{20R_3}{R_1^3}\n+\\frac{6R_4}{R_1^2R_2}.\n$$\n\nProve that $C=-(1+\\sqrt5)/10$, the lower endpoint in Eq. (22), satisfies $\\mathcal K(k)>C$ for every such finite cycle and every strictly positive rate vector. Show that $C$ is the infimum when $N$ and the rates vary together. The finite-cycle inequality rules out attainment. In Eq. (77) and Appendix Eq. (A.16), the proposed limit is approached by the family $(A/N,1,\\ldots,1)$ with $A=(3-\\sqrt5)/2$ as $N\\to\\infty$.",
+      "title": "Sharp lower endpoint for winding-current kurtosis in Ptaszyński’s unidirectional cycle"
+    },
+    "zh": {
+      "contribution": "题目要求对每个合格的有限循环证明严格下界，并在所有状态数和速率上确定下确界。",
+      "credit": "Krzysztof Ptaszyński 在 arXiv:2204.08421v4（2022）式（22）、（77）和（A.16）给出候选端点及单慢速率族的极限。TrureTuring PR #25597 证明普适严格下界及其尖锐性。",
+      "motivation": "绕行电流峰度若不高于此端点，即可排除所有正向速率严格为正的有限单向循环模型。",
+      "statement": "考虑有 $N\\ge 2$ 个状态的单向 Markov 循环。设 $k_i>0$ 是状态 $i$ 到其后继状态（按模 $N$ 计）的转移速率，记 $R_j=\\sum_{i=0}^{N-1}(k_i^{-1})^j$。式 (4) 定义的绕行电流峰度是第四阶与第二阶标度电流累积量之比。由附录公式可写为\n$$\n\\mathcal K(k)=\\frac{15R_2^2}{R_1^4}-\\frac{20R_3}{R_1^3}\n+\\frac{6R_4}{R_1^2R_2}.\n$$\n\n证明式 (22) 的下端点 $C=-(1+\\sqrt5)/10$ 对每个这样的有限循环及任意严格正的速率向量均满足 $\\mathcal K(k)>C$。证明当 $N$ 与速率共同变化时，$C$ 是所有这些值的下确界。有限循环上的严格不等式说明 $C$ 不被取到。式 (77) 和附录式 (A.16) 给出一族趋近该下端点的速率 $(A/N,1,\\ldots,1)$，其中 $A=(3-\\sqrt5)/2$，并令 $N\\to\\infty$。",
+      "title": "Ptaszyński 单向循环绕行电流峰度的尖锐下端点"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-030050-C9CE-PtaszynskiUnidirectionalKurtosisLowerEndpoint",
+  "review_scope": {
+    "boundary_cases": "The N = 2 cycle uses two forward stages. Equal rates are admissible. Strictness implies nonattainment at every finite N. The one-slow-rate family gives the asymptotic boundary.",
+    "correspondence": {
+      "conclusion": "Every such K is strictly greater than C = −(1 + sqrt(5))/10, and C is the greatest lower bound over all such K.",
+      "correspondence": "The first conjunct states the strict inequality for the exact domain. The second uses IsGLB of the image over that same domain. The last manuscript sentence gives the source's witness for approachability.",
+      "definitions": "The normalized fourth cumulant in Eq. (4) is expanded using Appendix Eqs. (A.2), (A.4), (A.7)–(A.10). Each inverse-rate power sum is a finite sum over Fin N.",
+      "hypotheses": "Natural N ≥ 2 and arbitrary strictly positive real rates for the successor transitions.",
+      "reviewer": "site-review-ikNFdrcBOtTwfj6K85ITY86QXbHuqTtdFTK7qzbJQLw",
+      "scope": "The source asks about several bounds and the extremal topology. This target covers its unidirectional kurtosis lower endpoint subproblem.",
+      "source_statement": "The frozen manuscript takes the lower endpoint in Eq. (22) with the forward-only transitions of (75) and the sharpness witness in (77) and (A.16)."
+    },
+    "dependencies": "The model uses the source's renewal formulas. The target imports Mathlib. Pinned TrureTuring result is definitionally equal to the target and checked with Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+    "domains": "N : ℕ, k : Fin N → ℝ, pointwise positive, with the winding-current ratio taking real values.",
+    "nonvacuity": "All-ones vectors are admissible at every N ≥ 2. In the sharpness family the exceptional rate is positive at every N ≥ 2 since sqrt(5) < 3.",
+    "preparer": "site-publication-a2f4870875cc22bb3b3ac699dc3c9039a75dc4ee",
+    "reviewer": "site-review-ikNFdrcBOtTwfj6K85ITY86QXbHuqTtdFTK7qzbJQLw",
+    "source_sha256": "f1f96baf324068b8b8b21579194c1bf3a7a8da0c61d1833b2202704baf8b6b4f",
+    "target_digest": "ccebfebd042a3c07d9da1a639ce42ea2bf82ea01b6b75ceb0d73b4b07f926944"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Krzysztof Ptaszyński"
+    ],
+    "locator": "arXiv:2204.08421v4, §III A item 4, Eq. (22), p. 3. §III E, Eq. (75), p. 7. §III E 1, Eq. (77) and Fig. 5, p. 8. Appendix, numerical extremal-shape conjecture, pp. 15–16, Eqs. (A.2), (A.4), (A.7)–(A.10), and (A.16).",
+    "path": "README.md",
+    "prior_credit": "Krzysztof Ptaszyński numerically inferred the form of the extremal rates and analytically derived the limiting value for the one-exceptional-rate family in Eq. (77) and Appendix Eq. (A.16). The TrureTuring proof credited to loning (PR #25597, freeze commit 377705e78e06c6ca4738ce62a3f4bd5378fc8ee7) proves the strict inequality over arbitrary positive forward rates in every finite cycle and greatest-lower-bound sharpness over all sizes using Ptaszyński’s family.",
+    "revision": "a2f4870875cc22bb3b3ac699dc3c9039a75dc4ee",
+    "sha256": "f1f96baf324068b8b8b21579194c1bf3a7a8da0c61d1833b2202704baf8b6b4f"
+  },
+  "source_digest": "f1f96baf324068b8b8b21579194c1bf3a7a8da0c61d1833b2202704baf8b6b4f",
+  "sources": {
+    "README.md": {
+      "sha256": "f1f96baf324068b8b8b21579194c1bf3a7a8da0c61d1833b2202704baf8b6b4f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nnoncomputable def inverseRatePowerSum {N : ℕ} (j : ℕ) (k : Fin N → ℝ) : ℝ :=\n  ∑ i, ((k i)⁻¹) ^ j\n\nnoncomputable def windingCurrentKurtosis {N : ℕ} (k : Fin N → ℝ) : ℝ :=\n  let R := fun j => inverseRatePowerSum j k\n  15 * (R 2) ^ 2 / (R 1) ^ 4 - 20 * R 3 / (R 1) ^ 3\n    + 6 * R 4 / ((R 1) ^ 2 * R 2)\n\nnoncomputable def kurtosisLowerEndpoint : ℝ := -(1 + Real.sqrt 5) / 10\n\ndef wishpool_target_prop : Prop :=\n  (∀ (N : ℕ), 2 ≤ N → ∀ k : Fin N → ℝ, (∀ i, 0 < k i) →\n    kurtosisLowerEndpoint < windingCurrentKurtosis k) ∧\n  IsGLB {s : ℝ | ∃ N : ℕ, 2 ≤ N ∧ ∃ k : Fin N → ℝ,\n    (∀ i, 0 < k i) ∧ s = windingCurrentKurtosis k} kurtosisLowerEndpoint\n",
+    "state": "preparing",
+    "target_digest": "ccebfebd042a3c07d9da1a639ce42ea2bf82ea01b6b75ceb0d73b4b07f926944"
+  },
+  "target_id": "proposition"
+}
